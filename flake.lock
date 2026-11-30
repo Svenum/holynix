@@ -499,15 +499,16 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1795725690,
-        "narHash": "sha256-U1NhHf7ybmFCysTkPyn/QP686QZbTo23MIduGiRZjBM=",
+        "lastModified": 1796048039,
+        "narHash": "sha256-ZsyuEHj5gs7n70PhFpJc8Ze/OLTflx9B5ca7LpHLD3E=",
         "owner": "iglu-sh",
         "repo": "iglu",
-        "rev": "db9afdafdfad333fb2be1d7a5b9f6040779d8669",
+        "rev": "fbe0641cbedf0e3c739cfc42bd012d2d691c490e",
         "type": "github"
       },
       "original": {
         "owner": "iglu-sh",
+        "ref": "v0.1.0",
         "repo": "iglu",
         "type": "github"
       }

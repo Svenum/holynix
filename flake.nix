@@ -103,7 +103,7 @@
     };
 
     iglu = {
-      url = "github:iglu-sh/iglu";
+      url = "github:iglu-sh/iglu/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

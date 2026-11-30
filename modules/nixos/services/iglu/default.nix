@@ -13,10 +13,17 @@ in
   };
 
   config = mkIf cfg.enable {
-    sops.secrets."services/iglu/hashing_secret" = {
-      restartUnits = [ "iglu-cache.service" ];
-      owner = "iglu";
-      group = "iglu";
+    sops.secrets = {
+      "services/iglu/hashing_secret" = {
+        restartUnits = [ "iglu-cache.service" ];
+        owner = "iglu";
+        group = "iglu";
+      };
+      "services/iglu/encryption_secret" = {
+        restartUnits = [ "iglu-cache.service" ];
+        owner = "iglu";
+        group = "iglu";
+      };
     };
     services = {
       cloudflared.tunnels."${cfgC.tunnelId}".ingress."iglu.${cfgS.publicDomain}" =
@@ -27,19 +34,26 @@ in
           type = "postgres";
           createLocally = true;
         };
+        hashingSecretPath = config.sops.secrets."services/iglu/hashing_secret".path;
+        encryptionSecretPath = config.sops.secrets."services/iglu/encryption_secret".path;
         settings = {
           server = {
             hostname = "https://iglu.${cfgS.publicDomain}";
             port = 8082;
-            hashing_secret_file = config.sops.secrets."services/iglu/hashing_secret".path;
           };
           tenants.definitions = [
             {
               name = "default";
               github_username = "Svenum";
               is_public = true;
+              priority = 10;
+              signing_method = "server";
             }
           ];
+          api_keys."default" = {
+            generated = true;
+            tenant = "default";
+          };
         };
       };
       caddy = {
