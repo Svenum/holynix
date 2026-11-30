@@ -417,9 +417,16 @@ in
         treesitter = {
           enable = true;
           nixGrammars = true;
-          settings = {
-            highlight.enable = true;
-            indent.enable = true;
+          grammarPackages = lib.filter (
+            g: g.name != "tree-sitter-latex"
+          ) pkgs.vimPlugins.nvim-treesitter.allGrammars;
+          highlight = {
+            enable = true;
+            disable = [ "latex" ];
+          };
+          indent = {
+            enable = true;
+            disable = [ "latex" ];
           };
         };
 
