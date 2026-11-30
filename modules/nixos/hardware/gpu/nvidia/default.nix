@@ -48,7 +48,7 @@ in
     };
 
     # Install ToggleScript
-    environment.systemPackages = with pkgs; [ nvtopPackages.full ];
+    environment.systemPackages = with pkgs; [ nvtop ];
 
     # enable cuda
     #nixpkgs.config.cudaSupport = true;

@@ -33,7 +33,7 @@ in
     # install needed tools
     environment.systemPackages = with pkgs; [
       clinfo
-      nvtopPackages.full
+      nvtop
     ];
   };
 }
