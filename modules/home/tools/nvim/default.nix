@@ -212,6 +212,15 @@ in
                   username.__raw = "ltp.username";
                   apiKey.__raw = "ltp.apikey";
                 };
+                disabledRules = {
+                  "en-GB" = [
+                    "OXFORD_SPELLING_NOUNS"
+                    "OXFORD_SPELLING_VERBS"
+                    "OXFORD_SPELLING_ADJECTIVES"
+                    "OXFORD_SPELLING_ADVERBS"
+                    "OXFORD_SPELLING_Z_NOT_S"
+                  ];
+                };
               };
             };
           };
