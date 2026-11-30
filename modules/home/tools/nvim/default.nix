@@ -632,6 +632,24 @@ in
             desc = "Telescope buffers";
           };
         }
+        {
+          mode = "n";
+          key = "<leader>dg";
+          action = "<cmd>Telescope diagnostic<CR>";
+          options = {
+            silent = true;
+            desc = "Telescope diagnostics";
+          };
+        }
+        {
+          mode = "n";
+          key = "<leader>qf";
+          action = "<cmd>Telescope quickfix<CR>";
+          options = {
+            silent = true;
+            desc = "Telescope quickfix";
+          };
+        }
         # NvimTree
         {
           mode = "n";
