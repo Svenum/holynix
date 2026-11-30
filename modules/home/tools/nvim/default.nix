@@ -204,7 +204,15 @@ in
             package = pkgs.ltex-ls-plus;
             config = {
               cmd = [ "${pkgs.ltex-ls-plus}/bin/ltex-ls-plus" ];
-              settings.ltex.language = "auto";
+              settings.ltex = {
+                language = "auto";
+                languageToolHttpServerUri.__raw = "ltp.uri";
+                languageToolHttpServerOfflineFallback = true;
+                languageToolOrg = {
+                  username.__raw = "ltp.username";
+                  apiKey.__raw = "ltp.apikey";
+                };
+              };
             };
           };
 
@@ -304,7 +312,13 @@ in
           vimls.enable = true;
 
           # LaTeX
-          texlab.enable = cfg.latex;
+          texlab = {
+            enable = cfg.latex;
+            config.settings.texlab.experimental.verbatimEnvironments = [
+              "minted"
+              "codebox"
+            ];
+          };
 
           # Markdown
           marksman.enable = true;
@@ -748,6 +762,28 @@ in
         " Open on last line before closed
         autocmd BufRead * autocmd FileType <buffer> ++once
           \ if &ft !~# 'commit\|rebase' && line("'\"") > 1 && line("'\"") <= line("$") | exe 'normal! g`"' | endif
+      '';
+
+      extraConfigLuaPre = ''
+        local ltp = (function()
+          local c = { username = "", apikey = "", uri = "" }
+          local f = io.open(vim.fn.expand("~/.config/ltp.conf"), "r")
+          if not f then return c end
+          for line in f:lines() do
+            if not line:match("^%s*#") then
+              local k, v = line:match("^%s*([%w_]+)%s*=%s*(.-)%s*$")
+              if k then
+                v = v:gsub("^[\"']", ""):gsub("[\"']$", "")
+                c[k:lower()] = v
+              end
+            end
+          end
+          f:close()
+          if c.username ~= "" and c.apikey ~= "" then
+            c.uri = "https://api.languagetoolplus.com"
+          end
+          return c
+        end)()
       '';
 
       extraConfigLua = ''
