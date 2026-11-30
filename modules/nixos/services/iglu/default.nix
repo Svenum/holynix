@@ -41,19 +41,22 @@ in
             hostname = "https://iglu.${cfgS.publicDomain}";
             port = 8082;
           };
-          tenants.definitions = [
-            {
+          tenants = {
+            "default" = {
               name = "default";
               github_username = "Svenum";
               is_public = true;
               priority = 10;
               signing_method = "server";
-            }
-          ];
+              ttl = "5w";
+              preferred_compression_method = "zstd";
+            };
+          };
           api_keys."default" = {
             generated = true;
             tenant = "default";
           };
+          keypairs."default".tenant = "default";
         };
       };
       caddy = {
