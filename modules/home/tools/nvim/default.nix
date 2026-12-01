@@ -505,6 +505,22 @@ in
                 "-shell-escape"
               ];
             };
+            syntax_custom_envs = [
+              {
+                "name" = "codebox";
+                "region" = "texCodeboxZone";
+                "nested" = {
+                  "python" = "python";
+                  "nix" = "nix";
+                  "js" = "js";
+                  "ts" = "ts";
+                  "yml" = "yml";
+                  "html" = "html";
+                  "css" = "css";
+                  "json" = "json";
+                };
+              }
+            ];
           };
         };
 
