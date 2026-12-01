@@ -24,7 +24,7 @@ in
   config = mkIf cfg.enable {
     sops.secrets = {
       "services/kanbn/secrets".restartUnits = [ "podman-kanbn-web.service" ];
-      "services/kanbn/compose2nix".restartUnits = [
+      "services/kanbn/postgres".restartUnits = [
         "podman-kanbn-web-service"
         "podman-kanbn-migrate-service"
         "podman-kanbn-postgres-service"
@@ -40,6 +40,17 @@ in
         };
         environmentFiles = [
           config.sops.secrets."services/kanbn/secrets".path
+          config.sops.secrets."services/kanbn/postgres".path
+        ];
+      };
+      "kanbn-postgres" = {
+        environmentFiles = [
+          config.sops.secrets."services/kanbn/postgres".path
+        ];
+      };
+      "kanbn-migrate" = {
+        environmentFiles = [
+          config.sops.secrets."services/kanbn/postgres".path
         ];
       };
     };
