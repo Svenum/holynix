@@ -162,6 +162,19 @@
               inherit (inputs) nixos-raspberrypi;
             };
           };
+          toku = {
+            modules = with inputs; [
+              nixos-raspberrypi.nixosModules.raspberry-pi-4.base
+              nixos-raspberrypi.nixosModules.sd-image
+              nixos-raspberrypi.lib.inject-overlays
+              nixos-raspberrypi.lib.inject-overlays-global
+              nixos-raspberrypi.nixosModules.trusted-nix-caches
+              nixos-raspberrypi.nixosModules.nixpkgs-rpi
+            ];
+            specialArgs = {
+              inherit (inputs) nixos-raspberrypi;
+            };
+          };
 
           Yon.modules = with inputs; [
             nixos-hardware.nixosModules.framework-16-7040-amd

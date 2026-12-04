@@ -12,6 +12,7 @@ keys:
     - &Zeta age1v2764amlcmt66ehvjs84lxdturesvxeaqvcdyp62vuzvssafl3rq6yl89h
     - &PC-Carmen age19qputpwf6cnptj7emvyk4lhr22m5mp0f070hlk49zttka8rhd46qjdlvk7
     - &shohi age10f2ek4usdq2dhtguhdvteehvhkphh4jyas7hxu25023jpnglqctstetjh4
+    - &toku age10f2ek4usdq2dhtguhdvteehvhkphh4jyas7hxu25023jpnglqctstetjh4
 
 creation_rules:
   - path_regex: secrets/kube.yaml
@@ -33,6 +34,10 @@ creation_rules:
     key_groups:
       - age:
           - *kage
+  - path_regex: secrets/toku/.*
+    key_groups:
+      - age:
+          - *toku
   - path_regex: secrets/hikae/.*
     key_groups:
       - age:
