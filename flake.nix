@@ -86,7 +86,9 @@
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
-    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+    nixos-raspberrypi = {
+      url = "github:nvmd/nixos-raspberrypi";
+    };
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -115,7 +117,6 @@
     inputs:
     let
       lib = inputs.snowfall-lib.mkLib {
-        nixpkgs = inputs.nixpkgs-patcher;
         inherit inputs;
         src = ./.;
         snowfall = {
@@ -164,12 +165,7 @@
           };
           toku = {
             modules = with inputs; [
-              nixos-raspberrypi.nixosModules.raspberry-pi-4.base
-              nixos-raspberrypi.nixosModules.sd-image
-              nixos-raspberrypi.lib.inject-overlays
-              nixos-raspberrypi.lib.inject-overlays-global
-              nixos-raspberrypi.nixosModules.trusted-nix-caches
-              nixos-raspberrypi.nixosModules.nixpkgs-rpi
+              nixos-hardware.nixosModules.raspberry-pi-4
             ];
             specialArgs = {
               inherit (inputs) nixos-raspberrypi;

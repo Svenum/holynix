@@ -1,6 +1,0 @@
-{
-  fetchPnpmDeps,
-  nodejs,
-  pnpmConfigHook,
-  stdenv
-}

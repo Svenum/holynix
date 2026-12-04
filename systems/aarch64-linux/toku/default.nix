@@ -3,7 +3,6 @@ let
   ip = "172.16.0.13";
 in
 {
-  imports = [ ./hardware.nix ];
 
   holynix = {
     boot.enable = false;
@@ -40,5 +39,9 @@ in
 
   networking = {
     hostId = "04ddd1dc";
+  };
+
+  hardware.deviceTree = {
+    enable = true;
   };
 }
