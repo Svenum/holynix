@@ -606,7 +606,7 @@ in
         # Indent
         indent-blankline = {
           enable = true;
-          settings.scope.highlight = [
+          settings.indent.highlight = [
             "RainbowDelimiterRed"
             "RainbowDelimiterYellow"
             "RainbowDelimiterBlue"
