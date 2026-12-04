@@ -124,6 +124,9 @@
     KWIN_USE_OVERLAYS = "1";
   };
 
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "sven" ];
+
   # ld
   programs = {
     nix-ld = {
