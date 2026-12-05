@@ -147,6 +147,7 @@ in
         };
       };
       collabora.enable = true;
+      rustfs.enable = true;
       paperless = {
         enable = true;
         enableOidc = true;
