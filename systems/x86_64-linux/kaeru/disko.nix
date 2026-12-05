@@ -286,6 +286,13 @@ in
               dnodesize = "auto";
             };
           };
+          "datadir/rustfs" = {
+            type = "zfs_fs";
+            mountpoint = "/var/lib/rustfs";
+            options = {
+              special_small_blocks = "64K";
+            };
+          };
           "media" = {
             type = "zfs_fs";
             mountpoint = "/srv/media";
