@@ -235,6 +235,7 @@ in
   services = {
     cloudflared.tunnels."${cfgC.tunnelId}".ingress = {
       "homeassistant.${cfgS.publicDomain}" = "https://homeassistant.${cfgS.privateDomain}";
+      "board.iglu.sh" = "https://kaneo.${cfgS.privateDomain}";
     };
     caddy = {
       enable = true;
