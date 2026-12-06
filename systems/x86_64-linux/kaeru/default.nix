@@ -173,6 +173,7 @@ in
         };
       };
       kanbn.enable = true;
+      kaneo.enable = true;
       handbrake.enable = true;
       samba = {
         enable = true;
@@ -232,18 +233,29 @@ in
   };
 
   services = {
-    cloudflared.tunnels."${cfgC.tunnelId}".ingress."homeassistant.${cfgS.publicDomain}" =
-      "https://homeassistant.${cfgS.privateDomain}";
+    cloudflared.tunnels."${cfgC.tunnelId}".ingress = {
+      "homeassistant.${cfgS.publicDomain}" = "https://homeassistant.${cfgS.privateDomain}";
+    };
     caddy = {
       enable = true;
-      virtualHosts."homeassistant.${cfgS.publicDomain}" = {
-        serverAliases = [ "homeassistant.${cfgS.privateDomain}" ];
-        extraConfig = ''
-          reverse_proxy 172.16.0.151:8123
-        '';
+      virtualHosts = {
+        "homeassistant.${cfgS.publicDomain}" = {
+          serverAliases = [ "homeassistant.${cfgS.privateDomain}" ];
+          extraConfig = ''
+            reverse_proxy 172.16.0.151:8123
+          '';
+        };
+        "board.iglu.sh" = {
+          extraConfig = ''
+            reverse_proxy localhost:5173
+          '';
+        };
       };
     };
   };
+
+  virtualisation.oci-containers.containers."kaneo-kaneo".environment.KANEO_CLIENT_URL =
+    lib.mkForce "https://board.iglu.sh";
 
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ];
