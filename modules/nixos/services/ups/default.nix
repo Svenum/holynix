@@ -17,9 +17,9 @@ in
 
   config = mkIf cfg.enable {
     sops.secrets = {
-      "services/ups/monmaster_passwd".restartUnits = [ "upsd" ];
+      "services/ups/monmaster_passwd".restartUnits = [ "upsd.service" ];
       "services/ups/exporter_passwd" = {
-        restartUnits = [ "upsd" ];
+        restartUnits = [ "upsd.service" ];
         owner = config.services.prometheus.exporters.nut.user;
         group = config.services.prometheus.exporters.nut.group;
         mode = "0440";
