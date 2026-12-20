@@ -121,7 +121,7 @@ in
 
           def create_dir_hook(spawner):
             username = spawner.user.name
-            volume_path = f"/var/lib/${config.services.jupyterhub.stateDirectory}/{username}"
+            volume_path = f"/var/lib/${config.services.jupyterhub.stateDirectory}/workdirs/{username}"
             work_path = f"{volume_path}/work"
 
             for path in (volume_path, work_path):
