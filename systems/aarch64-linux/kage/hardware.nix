@@ -9,7 +9,7 @@
       generic-extlinux-compatible.enable = lib.mkForce false;
       raspberry-pi.bootloader = "kernel";
     };
-    kernelPackages = lib.mkForce pkgs.linuxPackages_rpi5;
+    kernelPackages = pkgs.linuxPackages_latest;
   };
 
   hardware.deviceTree.enable = true;
