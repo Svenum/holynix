@@ -36,7 +36,7 @@ in
           "github.com/caddy-dns/cloudflare@v0.2.4"
           "github.com/mholt/caddy-l4@v0.1.2"
         ];
-        hash = "sha256-jxRPv3/EzuwJcwItmORW9H1qmgkOjkD0zeS+8Z6gcAk=";
+        hash = "sha256-TMEZRQ8RuzLveKMjDca0if5sClIwBg+9IYsA0nEYVHU=";
       };
       globalConfig = mkIf cfg.enableSSL ''
         acme_dns cloudflare {$CLOUDFLARE_DNS_API_TOKEN}
